@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>    
+    <link rel="apple-touch-icon" href="logo.jpeg">
+<link rel="icon" type="image/jpeg" href="logo.jpeg">
+<meta name="apple-mobile-web-app-capable" content="yes">                              
+    <meta name="format-detection" content="telephone=no">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Accounts Wallet</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        body {
+            background-color: #d0d0eb;
+            color: #ffffff;
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #23232a;
+            width: 100%;
+            max-width: 450px;
+            padding-bottom: 15px;
+        }
+
+        .app-header h1 {
+            font-size: 26px;
+            margin: 0;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .cards-container {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .card-wrapper {
+            width: 100%;
+            background-color: #16161a;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        /* تصویر والا ہوبہو پریمیم اسپلٹ بینک کارڈ لے آؤٹ */
+        .bank-card {
+            padding: 24px;
+            position: relative;
+            color: #ffffff;
+            border-radius: 16px 16px 0 0;
+        }
+
+        /* بینکوں کے پریمیم کلر گریڈینٹس */
+        .meezan { background: linear-gradient(135deg, #bb58bd, #200521); border: 1px solid #5a185c; }
+        .allied { background: linear-gradient(135deg, #d83a00, #cdd5d6); border: 1px solid #0096b6; }
+        .askari { background: linear-gradient(135deg, #5c677d, #2c3540); border: 1px solid #6b7994; }
+        .faysal { background: linear-gradient(135deg, #497fc2, #5c4815); border: 1px solid #cca33d; }
+        .ubl { background: linear-gradient(135deg, #091457, #001f4d); border: 1px solid #0040ff; }
+        .alhabib { background: linear-gradient(135deg, #006400, #003300); border: 1px solid #008000; }
+        .hbl { background: linear-gradient(135deg, #05a86f, #002417); border: 1px solid #00754d; }
+        .mcb { background: linear-gradient(135deg, #7fd3bc, #002e22); border: 1px solid #007d5c; }
+
+        .card-logo-area {
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 12px;
+        }
+
+        .logo-main {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            opacity: 0.7;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* مڈل اسپلٹ لے آؤٹ جو آپ نے کسٹمر کارڈ کی تصویر میں مانگا */
+        .card-data-split {
+            display: flex;
+            width: 100%;
+        }
+
+        .panel-left {
+            width: 52%;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            padding-right: 12px;
+        }
+
+        .panel-right {
+            width: 48%;
+            padding-left: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .data-group {
+            margin-bottom: 12px;
+        }
+
+        .data-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .data-label {
+            font-size: 9px;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 3px;
+        }
+
+        .data-value {
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* دائیں طرف آئی بین کا مخصوص باکس لے آؤٹ */
+        .iban-style {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11px;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 6px;
+            border-radius: 6px;
+            display: block;
+            word-break: break-all;
+            line-height: 1.4;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card-action-bar {
+            background: #202024;
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .share-btn {
+            width: 90%;
+            background-color: #25d366;
+            border: none;
+            color: white;
+            padding: 11px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .share-btn:active {
+            background-color: #128c7e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-header">
+        <h1>BANK ACCOUNTS</h1>
+    </div>
+
+    <div class="cards-container">
+
+        <div class="card-wrapper">
+            <div id="card1" class="bank-card allied">
+                <div class="card-logo-area">
+                    <div class="logo-main">Allied Bank</div>
+                    <div class="logo-sub">Mian Sansi Sheikhupura Road Branch, Gujranwala</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value">MUHAMMAD YOUNAS</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">043886890016</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">0010043886890016</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK80 ABPA 0010 0438 8689 0016</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card1', 'Allied_Younas')">Share Full Card Image</button>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <div id="card2" class="bank-card askari">
+                <div class="card-logo-area">
+                    <div class="logo-main">Askari Bank</div>
+                    <div class="logo-sub">Sheikhupura Road Branch, Gujranwala</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value">MUHAMMAD YOUNAS</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">2000 1953</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">2703 2000 1953</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK98 ASCM 0003 2703 2000 1953</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card2', 'Askari_Younas')">Share Full Card Image</button>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <div id="card3" class="bank-card faysal">
+                <div class="card-logo-area">
+                    <div class="logo-main">Faysal Bank</div>
+                    <div class="logo-sub">IBB Sheikhupura Road Branch, Gujranwala</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value">MUHAMMAD YOUNAS</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">0070 0000 1878</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">0268 0070 0000 1878</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK10 FAYS 0268 0070 0000 1878</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card3', 'Faysal_Younas')">Share Full Card Image</button>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <div id="card4" class="bank-card meezan">
+                <div class="card-logo-area">
+                    <div class="logo-main">Meezan Bank</div>
+                    <div class="logo-sub">Sheikhupura Road Branch, Gujranwala</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value" style="font-size: 11px; line-height:1.2;">YOUNAS SCRAP DEALERS AND COMMISSION AGENT</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">0110415158</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">0905 0110415158</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK89 MEZN 0009 0501 1041 5158</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card4', 'Meezan_Business')">Share Full Card Image</button>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <div id="card5" class="bank-card meezan">
+                <div class="card-logo-area">
+                    <div class="logo-main">Meezan Bank</div>
+                    <div class="logo-sub">Sheikhupura Road Branch, Gujranwala</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value">MUHAMMAD YOUNAS</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">0103950764</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">0905 0103950764</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK31 MEZN 0009 0501 0395 0764</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card5', 'Meezan_Premium_Younas')">Share Full Card Image</button>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <div id="card6" class="bank-card ubl">
+                <div class="card-logo-area">
+                    <div class="logo-main">UBL Bank Limited</div>
+                    <div class="logo-sub">Sheikhupura Road Branch, Gujranwala</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value">RIZWAN ULLAH</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">0002 8178 0075</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">0109 0002 8178 0075</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK48 UNIL 0109 0002 8178 0075</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card6', 'UBL_Rizwan')">Share Full Card Image</button>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <div id="card7" class="bank-card meezan">
+                <div class="card-logo-area">
+                    <div class="logo-main">Meezan Bank</div>
+                    <div class="logo-sub">Sheikhupura Road Branch, Gujranwala</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value">FAHIM ULLAH</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">0110447269</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">0905 0110447269</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK78 MEZN 0009 0501 1044 7269</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card7', 'Meezan_Fahim')">Share Full Card Image</button>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <div id="card8" class="bank-card meezan">
+                <div class="card-logo-area">
+                    <div class="logo-main">Meezan Bank</div>
+                    <div class="logo-sub">Sheikhupura Road Branch, Gujranwala</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value">WALI ULLAH</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">0113087820</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">0905 0113087820</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK07 MEZN 0009 0501 1308 7820</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card8', 'Meezan_Wali')">Share Full Card Image</button>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <div id="card9" class="bank-card alhabib">
+                <div class="card-logo-area">
+                    <div class="logo-main">Bank AL Habib Limited</div>
+                    <div class="logo-sub">Sheikhupura Road Branch, Gujranwala</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value">FARID ULLAH</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">0981 0154 0601</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">0212 0981 0154 0601</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK16 BAHL 0212 0981 0154 0601</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card9', 'AlHabib_Farid')">Share Full Card Image</button>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <div id="card10" class="bank-card hbl">
+                <div class="card-logo-area">
+                    <div class="logo-main">Habib Bank Limited</div>
+                    <div class="logo-sub">Wana Dubai Plaza, Adda Bazar, Wana</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value">FARID ULLAH</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">597000006003</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">0025597000006003</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK39 HABB 0025 5970 0000 6003</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card10', 'HBL_Farid')">Share Full Card Image</button>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <div id="card11" class="bank-card meezan">
+                <div class="card-logo-area">
+                    <div class="logo-main">Meezan Bank Premium</div>
+                    <div class="logo-sub">Sheikhupura Road Branch, Gujranwala</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value">FARID ULLAH</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">0104750385</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">0905 0104750385</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK39 MEZN 0009 0501 0475 0385</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card11', 'Meezan_Premium_Farid')">Share Full Card Image</button>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <div id="card12" class="bank-card allied">
+                <div class="card-logo-area">
+                    <div class="logo-main">Allied Bank</div>
+                    <div class="logo-sub">ABL-Wana Branch, South Waziristan</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value">MUHAMMAD HUSSAIN</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">0072417700011</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">0010072417700011</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK11 ABPA 0010 0724 1770 0011</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card12', 'Allied_Hussain')">Share Full Card Image</button>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <div id="card13" class="bank-card hbl">
+                <div class="card-logo-area">
+                    <div class="logo-main">Habib Bank Limited</div>
+                    <div class="logo-sub">Wana Dubai Plaza, Adda Bazar, Wana</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value">MUHAMMAD HUSSAIN</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">25597000003503</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">0025597000003503</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK27 HABB 0025 5970 0000 3503</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card13', 'HBL_Hussain')">Share Full Card Image</button>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <div id="card14" class="bank-card meezan">
+                <div class="card-logo-area">
+                    <div class="logo-main">Meezan Bank</div>
+                    <div class="logo-sub">Sheikhupura Road Branch, Gujranwala</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value">MUHAMMAD HUSSAIN</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">0112909041</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">0228 0112909041</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK52 MEZN 0009 0501 0997 6608</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card14', 'Meezan_Hussain')">Share Full Card Image</button>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <div id="card15" class="bank-card mcb">
+                <div class="card-logo-area">
+                    <div class="logo-main">MCB Bank Limited</div>
+                    <div class="logo-sub">1208-G.T. Road Branch, Gujranwala</div>
+                </div>
+                <div class="card-data-split">
+                    <div class="panel-left">
+                        <div class="data-group">
+                            <div class="data-label">Account Title</div>
+                            <div class="data-value">WALI ULLAH</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (Without Branch Code)</div>
+                            <div class="data-value">2673 1007 145</div>
+                        </div>
+                        <div class="data-group">
+                            <div class="data-label">A/C No (With Branch Code)</div>
+                            <div class="data-value">1702 8267 3100 7145</div>
+                        </div>
+                    </div>
+                    <div class="panel-right">
+                        <div class="data-group">
+                            <div class="data-label">IBAN</div>
+                            <span class="iban-style">PK81 MUCB 1702 8267 3100 7145</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action-bar">
+                <button class="share-btn" onclick="shareCard('card15', 'MCB_Wali')">Share Full Card Image</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function shareCard(cardId, fileName) {
+            var cardElement = document.getElementById(cardId);
+            html2canvas(cardElement, { scale: 2.5, useCORS: true }).then(canvas => {
+                canvas.toBlob(blob => {
+                    var file = new File([blob], fileName + ".png", { type: "image/png" });
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        navigator.share({
+                            files: [file],
+                            title: 'Official Bank Card'
+                        }).catch(err => console.log("Sharing error: ", err));
+                    } else {
+                        var link = document.createElement('a');
+                        link.download = fileName + '.png';
+                        link.href = canvas.toDataURL();
+                        link.click();
+                        alert("Card image downloaded!");
+                    }
+                }, "image/png");
+            });
+        }
+    </script>
+</body>
+</html>
